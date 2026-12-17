@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>FullScreen</key>
+			<true/>
+			<key>Icon</key>
+			<data>
+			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
+			</data>
+			<key>IgnoreManifestScope</key>
+			<true/>
+			<key>IsRemovable</key>
+			<true/>
+			<key>Label</key>
+			<string>World Conquest</string>
+			<key>PayloadDescription</key>
+			<string>Fügt ein Symbol für das Strategiespiel WORLD CONQUEST zum Home-Bildschirm hinzu.</string>
+			<key>PayloadDisplayName</key>
+			<string>Web Clip: World Conquest</string>
+			<key>PayloadIdentifier</key>
+			<string>game.worldconquest.webclip.vollbild.clip</string>
+			<key>PayloadType</key>
+			<string>com.apple.webClip.managed</string>
+			<key>PayloadUUID</key>
+			<string>6F6D6EB4-66E6-4B48-A6D2-16B8D77FDB29</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>Precomposed</key>
+			<true/>
+			<key>URL</key>
+			<string>https://leomax2014-lgtm.github.io/world-conquest/</string>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Dieses Profil enthält ausschließlich einen Web Clip (Website-Verknüpfung) zum Strategiespiel WORLD CONQUEST. Es installiert keine Zertifikate, keine Geräteverwaltung und ändert keine anderen Einstellungen. Es ist keine App aus dem App Store.</string>
+	<key>PayloadDisplayName</key>
+	<string>WORLD CONQUEST – Global War</string>
+	<key>PayloadIdentifier</key>
+	<string>game.worldconquest.webclip.vollbild</string>
+	<key>PayloadOrganization</key>
+	<string>WORLD CONQUEST</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>9E6AD679-51BC-486F-A5FD-F3DED98390DF</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>
