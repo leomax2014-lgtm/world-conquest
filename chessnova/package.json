@@ -1,0 +1,23 @@
+{
+  "name": "chessnova",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ChessNova – Schach-App (PWA) mit Online-Multiplayer über Supabase",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch",
+    "serve": "node tools/serve.mjs",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "chess.js": "^1.4.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/unbounded": "^6.0.1",
+    "esbuild": "^0.28.2",
+    "pg": "^8.23.1",
+    "stockfish.js": "^10.0.2"
+  }
+}

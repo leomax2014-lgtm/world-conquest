@@ -1,0 +1,60 @@
+# Lokaler Mini-Supabase-Stack nur für die Integrationstests (tests/online.test.mjs)
+name: chessnova-test
+services:
+  db:
+    image: supabase/postgres:15.8.1.060
+    environment: { POSTGRES_PASSWORD: testpw, JWT_SECRET: &jwt super-secret-jwt-token-with-at-least-32-characters, JWT_EXP: "3600" }
+    ports: ["55432:5432"]
+    command: postgres -c config_file=/etc/postgresql/postgresql.conf -c log_min_messages=fatal
+    healthcheck: { test: pg_isready -U postgres -h localhost, interval: 2s, retries: 60 }
+  auth:
+    image: supabase/gotrue:v2.170.0
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["59999:9999"]
+    restart: on-failure
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: "9999"
+      API_EXTERNAL_URL: http://localhost:54321/auth/v1
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:testpw@db:5432/postgres
+      GOTRUE_SITE_URL: http://localhost:4173
+      GOTRUE_JWT_SECRET: *jwt
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_JWT_ADMIN_ROLES: service_role
+      GOTRUE_JWT_EXP: "3600"
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      GOTRUE_MAILER_AUTOCONFIRM: "true"
+  rest:
+    image: postgrest/postgrest:v12.2.8
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["53000:3000"]
+    restart: on-failure
+    environment: { PGRST_DB_URI: "postgres://authenticator:testpw@db:5432/postgres", PGRST_DB_SCHEMAS: public, PGRST_DB_ANON_ROLE: anon, PGRST_JWT_SECRET: *jwt }
+  realtime:
+    image: supabase/realtime:v2.34.47
+    container_name: realtime-dev.supabase-realtime
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["54000:4000"]
+    user: root
+    # Das Image lauscht nur auf IPv6; auf IPv4 umstellen, damit es auch ohne IPv6-Kernel läuft
+    entrypoint: ["/usr/bin/tini", "-s", "-g", "--", "sh", "-c", "sed -i 's/socket_opts: \\[:inet6\\]/socket_opts: [:inet]/' /app/releases/*/runtime.exs && exec /app/run.sh /app/bin/server"]
+    restart: on-failure
+    environment:
+      PORT: "4000"
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USER: supabase_admin
+      DB_PASSWORD: testpw
+      DB_NAME: postgres
+      DB_AFTER_CONNECT_QUERY: SET search_path TO _realtime
+      DB_ENC_KEY: supabaserealtime
+      API_JWT_SECRET: *jwt
+      SECRET_KEY_BASE: UpNVntn3cDxHJpq99YMc1T1AQgQpc8kfYTuRgBiYa15BLrx8etQoXz3gZv1/u2oq
+      ERL_AFLAGS: -proto_dist inet_tcp
+      DNS_NODES: "''"
+      RLIMIT_NOFILE: "10000"
+      APP_NAME: realtime
+      SEED_SELF_HOST: "true"
+      RUN_JANITOR: "true"
