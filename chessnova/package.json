@@ -8,7 +8,9 @@
     "build": "node build.mjs",
     "dev": "node build.mjs --watch",
     "serve": "node tools/serve.mjs",
-    "test": "node --test tests/"
+    "test": "node --test tests/engine.test.mjs tests/i18n.test.mjs",
+    "test:e2e": "node tests/e2e.mjs lokal",
+    "test:online": "node --test tests/server-rules.test.mjs tests/online.test.mjs && node tests/e2e.mjs online"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",

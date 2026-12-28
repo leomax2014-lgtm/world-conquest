@@ -195,3 +195,5 @@ input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; hei
 [data-motion=off] *, [data-motion=off] *::before, [data-motion=off] *::after { animation: none !important; transition: none !important; }
 [data-motion=off] .pc.fallen { rotate: 90deg; }
 [data-motion=reduced] .bd-fx, [data-motion=off] .bd-fx { display: none; } [data-motion=reduced] .hp, [data-motion=reduced] .screen.enter, [data-motion=reduced] .mk, [data-motion=reduced] .mk::before, [data-motion=reduced] .mk::after, [data-motion=reduced] .bd-art { animation: none !important; } [data-motion=reduced] .mk.mate::before, [data-motion=reduced] .mk.mate::after, [data-motion=off] .mk.mate::before, [data-motion=off] .mk.mate::after { display: none; } [data-motion=reduced] .pc { transition-duration: .12s; }
+@media (max-width: 520px) { .stats-row:has(> .stat:nth-child(4):last-child) { grid-template-columns: 1fr 1fr; } }
+.skin .tick { inset: 4px 4px auto auto; }
