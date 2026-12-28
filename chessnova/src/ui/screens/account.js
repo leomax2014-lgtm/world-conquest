@@ -29,7 +29,7 @@ export default async function settingsScreen(el) {
     card(null, h('h2', t('Brett')), boardGrid()), card(null, h('h2', t('Figuren')), pieceGrid()), h('p.muted.small.center', 'ChessNova 1.0 · chess.js · Supabase · Stockfish (GPLv3)'));
 }
 function privacy() {
-  dialog(t('Was wird gespeichert?'), h('div.prose', h('p', t('Ohne Konto bleibt alles auf diesem Gerät: Partien, Trainingsfortschritt, Einstellungen und dein lokales Profil.')), h('p', t('Mit Konto liegen E-Mail, Benutzername, Avatar, Ratings, Freundschaften, Online-Partien sowie synchronisierte Partien und Einstellungen im Supabase-Projekt des Betreibers.')), h('p', t('Passwörter speichert Supabase Auth nur als bcrypt-Hash. ChessNova bekommt sie nie zu sehen und speichert sie nicht.')), h('p', t('Beendete Online-Partien, Benutzername und Ratings sind für angemeldete Spieler sichtbar. Es gibt keine Werbung und kein Tracking.'))));
+  dialog(t('Was wird gespeichert?'), h('div.prose', h('p', t('Ohne Konto bleibt alles auf diesem Gerät: Partien, Trainingsfortschritt, Einstellungen und dein lokales Profil.')), h('p', t('Mit Konto liegen E-Mail, Benutzername, Avatar, Ratings, Freundschaften, Online-Partien sowie synchronisierte Partien und Einstellungen im Supabase-Projekt des Betreibers.')), h('p', t('Passwörter speichert Supabase Auth nur als bcrypt-Hash. ChessNova speichert sie nicht.')), h('p', t('Beendete Online-Partien, Benutzername und Ratings sind für angemeldete Spieler sichtbar. Es gibt keine Werbung und kein Tracking.'))));
 }
 
 export async function account(el) {

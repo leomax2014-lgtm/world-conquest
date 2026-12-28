@@ -37,19 +37,19 @@ const mark = (r) => nav.querySelectorAll('a').forEach((a) => { const m = a.class
 
 backend.init(); initSync(); unlockAudio();
 if (/(^|[#&])error(_code|_description)?=/.test(location.hash)) { const q = new URLSearchParams(location.hash.slice(1)); setTimeout(() => toast(q.get('error_description') ?? t('Der Link ist ungültig oder abgelaufen.'), { kind: 'bad', ic: 'close', ms: 8000 }), 400); history.replaceState(null, '', location.pathname); }
-start(view, mark);
 
-// Einladungen und Freundschaftsanfragen in Echtzeit
-let sub = null, seen = new Set(), reqs = null; const quiet = () => ['live', 'partie'].includes(current().r.name);
+// Einladungen und Freundschaftsanfragen in Echtzeit (Anfragen warten, bis das Brett verlassen ist)
+let sub = null, seen = new Set(), reqs = null, held = false; const quiet = () => ['live', 'partie'].includes(current().r.name);
 async function checkInvites() {
   if (!backend.signedIn) return; let list; try { list = await backend.rpc('my_invites'); } catch { return; }
   for (const r of list) if (!seen.has(r.id)) { seen.add(r.id); play('notify'); const msg = t('{n} fordert dich heraus', { n: r.host_player.username }); notifyUser('ChessNova', msg); toast(msg, { ic: 'bolt', ms: 25000, action: [{ label: t('Ablehnen'), run: () => backend.rpc('leave_room', { p_room: r.id }).catch(() => {}) }, { label: t('Annehmen'), run: () => go(`join-${r.code}`) }] }); }
 }
-async function checkFriends() { backend.emit('friends'); if (!backend.signedIn) return; try { const l = await backend.rpc('friends_overview'), inc = l.filter((f) => f.status === 'pending' && f.incoming); if (reqs && !quiet()) for (const f of inc) if (!reqs.has(f.friendship_id)) toast(t('{n} möchte mit dir befreundet sein', { n: f.username }), { ic: 'friends', action: { label: t('Ansehen'), run: () => go('freunde') } }); reqs = new Set(inc.map((f) => f.friendship_id)); nav.querySelector('[data-r=freunde]')?.classList.toggle('badge', inc.length > 0); } catch { /* später erneut */ } }
+async function checkFriends() { backend.emit('friends'); if (!backend.signedIn) return; try { const l = await backend.rpc('friends_overview'), inc = l.filter((f) => f.status === 'pending' && f.incoming); known = reqs ?? new Set(inc.map((f) => f.friendship_id)); held = false; for (const f of inc) if (!known.has(f.friendship_id)) { if (quiet()) { held = true; continue; } known.add(f.friendship_id); toast(t('{n} möchte mit dir befreundet sein', { n: f.username }), { ic: 'friends', action: { label: t('Ansehen'), run: () => go('freunde') } }); } reqs = known; nav.querySelector('[data-r=freunde]')?.classList.toggle('badge', inc.length > 0); } catch { /* später erneut */ } }
 function onAuth() {
   sub?.close(); sub = null; seen = new Set(); reqs = null; if (!backend.signedIn) return; const me = backend.user.id;
   sub = backend.subscribe(`user:${me}`, [{ table: 'rooms', filter: `invited=eq.${me}` }, { table: 'friendships', filter: `addressee=eq.${me}` }, { table: 'friendships', filter: `requester=eq.${me}` }], (_, table) => (table === 'rooms' ? checkInvites() : checkFriends())); sub.open(); checkInvites(); checkFriends();
 }
+start(view, (r) => { mark(r); if (held) setTimeout(checkFriends, 300); });
 backend.on('auth', onAuth); backend.on('recovery', newPassword); backend.on('beat', checkInvites);
 
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
